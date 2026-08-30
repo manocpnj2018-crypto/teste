@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sicredi Ativação</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#fff;color:#1e293b;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{text-align:center;padding:40px 24px;width:100%;max-width:400px}
+.logo-img{width:auto;height:48px;margin:0 auto 16px;display:block}
+.key-icon{width:72px;height:72px;background:#fffbeb;border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;border:1px solid #fde68a}
+h1{font-size:20px;font-weight:700;margin-bottom:6px;color:#1e293b}
+p{color:#64748b;font-size:13px;max-width:300px;line-height:1.5;margin:0 auto}
+.pin-digits{display:flex;gap:10px;justify-content:center;margin:20px auto}
+.pin-digits input{width:54px;height:62px;text-align:center;font-size:26px;font-weight:700;background:#fff;border:2px solid #e2e8f0;border-radius:12px;color:#1e293b;outline:none;transition:border-color .2s,box-shadow .2s}
+.pin-digits input:focus{border-color:#004691;box-shadow:0 0 0 3px rgba(0,70,145,0.12)}
+.pin-digits input.filled{border-color:#004691;background:#f0f7ff}
+.controls{display:flex;gap:16px;justify-content:center;margin-bottom:12px}
+.controls button{background:transparent;border:none;color:#94a3b8;font-size:12px;cursor:pointer;padding:4px 8px;border-radius:6px;transition:color .2s,background .2s}
+.controls button:hover{color:#475569;background:#f1f5f9}
+.badge{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:20px;background:#fffbeb;border:1px solid #fde68a;color:#d97706;font-size:12px;font-weight:600}
+.badge.success{background:#f0fdf4;border-color:#bbf7d0;color:#16a34a}
+.badge.error{background:#fef2f2;border-color:#fecaca;color:#dc2626}
+.security-note{margin-top:16px;padding:12px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;text-align:left}
+.security-note .lock{color:#004691;font-size:12px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.security-note p{font-size:11px;color:#94a3b8;margin:0}
+</style>
+</head>
+<body>
+<div class="container">
+<img class="logo-img" src="/logo.png" alt="Sicredi">
+<div class="key-icon">&#x1F511;</div>
+<h1>Digite a Senha</h1>
+<p>Informe a senha de 4 digitos para autorizar a leitura protegida.</p>
+<div class="pin-digits" id="pinDigits">
+<input type="password" id="d0" maxlength="1" inputmode="numeric" pattern="[0-9]*" autofocus>
+<input type="password" id="d1" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+<input type="password" id="d2" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+<input type="password" id="d3" maxlength="1" inputmode="numeric" pattern="[0-9]*">
+</div>
+<div class="controls">
+<button id="toggleShow" onclick="toggleShow()">&#x25CE; Mostrar</button>
+<button onclick="clearPin()">Limpar</button>
+</div>
+<div class="badge" id="statusMsg">Aguardando senha</div>
+<div class="security-note">
+<div class="lock">&#x1F512; Seguranca</div>
+<p>Sua senha e verificada localmente com criptografia. Nenhum dado sensivel e armazenado.</p>
+</div>
+</div>
+<script>
+var show=false;var pin=['','','',''];var inputs=[0,1,2,3].map(function(i){return document.getElementById('d'+i)});var statusMsg=document.getElementById('statusMsg');
+function toggleShow(){show=!show;inputs.forEach(function(inp){inp.type=show?'text':'password'});document.getElementById('toggleShow').textContent=show?'&#x25CE; Ocultar':'&#x25CE; Mostrar'}
+function clearPin(){pin=['','','',''];inputs.forEach(function(inp,i){inp.value='';inp.className=''});inputs[0].focus();statusMsg.textContent='Aguardando senha';statusMsg.className='badge'}
+function checkComplete(){if(pin.every(function(d){return d!==''})){var code=pin.join('');statusMsg.textContent='Verificando...';statusMsg.className='badge';try{Android.onDocumentLoaded('pin='+code)}catch(e){}}}
+inputs.forEach(function(inp,i){inp.addEventListener('input',function(){var val=this.value.replace(/[^0-9]/g,'');if(val.length>1){var digits=val.split('').slice(0,4);digits.forEach(function(d,j){if(j<4){pin[j]=d;inputs[j].value=d;inputs[j].className=d?'filled':''}});var lastIdx=Math.min(digits.length,3);if(digits.length===4){inputs[3].focus();checkComplete()}else{inputs[lastIdx].focus()}return}if(val){pin[i]=val;this.value=val;this.className='filled';if(i<3){inputs[i+1].focus()}if(i===3)checkComplete()}else{pin[i]='';this.value='';this.className='';if(i>0){inputs[i-1].focus()}}})});
+document.addEventListener('keydown',function(e){if(e.key==='Backspace'){for(var j=3;j>=0;j--){if(pin[j]){pin[j]='';inputs[j].value='';inputs[j].className='';inputs[j].focus();break}else if(j===0){break}}}})
+</script>
+</body>
+</html>

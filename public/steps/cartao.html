@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sicredi Ativação</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#fff;color:#1e293b;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{text-align:center;padding:40px;width:100%;max-width:400px}
+.logo-img{width:auto;height:48px;margin:0 auto 20px;display:block}
+.phones{position:relative;width:140px;height:90px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;gap:6px}
+.phone{width:52px;height:88px;background:#1e293b;border:2px solid #475569;border-radius:14px;display:flex;flex-direction:column;align-items:center;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+.phone .notch{width:10px;height:3px;background:#0f172a;border-radius:2px;margin-bottom:3px}
+.phone .screen{flex:1;width:100%;background:linear-gradient(180deg,#f1f5f9,#fff);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.phone.left .screen{color:#004691}
+.phone.right .screen{color:#059669}
+.wave{font-size:16px;color:#004691;animation:pulse-wave 1.2s ease-in-out infinite}
+@keyframes pulse-wave{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.pulse-ring{position:absolute;width:120px;height:120px;border-radius:50%;border:2px solid rgba(0,70,145,0.08);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse-ring 2s ease-in-out infinite}
+.pulse-ring:nth-child(2){animation-delay:.7s;width:100px;height:100px}
+@keyframes pulse-ring{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.3}50%{transform:translate(-50%,-50%) scale(1.15);opacity:.6}}
+.nfc-badge{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;color:#004691;margin-bottom:12px}
+h1{font-size:20px;font-weight:700;margin-bottom:8px;color:#1e293b}
+p{color:#64748b;font-size:13px;max-width:300px;line-height:1.6;margin:0 auto}
+.status-text{font-size:12px;font-weight:600;color:#004691;margin-top:12px}
+.loader{width:20px;height:20px;border:3px solid #e2e8f0;border-top-color:#004691;border-radius:50%;animation:spin .8s linear infinite;margin:12px auto 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="container">
+<img class="logo-img" src="/logo.png" alt="Sicredi">
+<div class="phones">
+<div class="pulse-ring"></div>
+<div class="pulse-ring"></div>
+<div class="phone left"><div class="notch"></div><div class="screen">&#x1F4F1;</div></div>
+<div class="wave">~</div>
+<div class="phone right"><div class="notch"></div><div class="screen">&#x1F4B3;</div></div>
+</div>
+<div class="nfc-badge">&#x1F4E1; NFC / Aproximacao</div>
+<h1>Cartao Aproximado</h1>
+<p>Cartao detectado. Lendo dados protegidos do chip...</p>
+<div class="loader"></div>
+<div class="status-text">Lendo cartao</div>
+</div>
+<script>try{Android.onDocumentLoaded('step=cartao-aproximado')}catch(e){}</script>
+</body>
+</html>

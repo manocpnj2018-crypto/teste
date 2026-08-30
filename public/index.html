@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC Relay Server</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <img src="logo.png" alt="Diih-PG" width="40" height="40">
+      </div>
+      <div>
+        <h1>Diih-PG Relay</h1>
+        <span class="subtitle">NFC Card Relay Server</span>
+      </div>
+    </div>
+    <div class="status-bar">
+      <span class="badge" id="connStatus">Desconectado</span>
+      <span class="badge" id="clientCount">0 clientes</span>
+      <span class="badge" id="uptime">--</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Sessões</h2>
+      <ul class="session-list" id="sessionList">
+        <li class="empty">Nenhuma sessão ativa</li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <section class="cards">
+        <div class="card">
+          <h3>Sessões Ativas</h3>
+          <p class="big-number" id="totalSessions">0</p>
+        </div>
+        <div class="card">
+          <h3>Cartões Presentes</h3>
+          <p class="big-number" id="totalCards">0</p>
+        </div>
+        <div class="card">
+          <h3>Pareamentos</h3>
+          <p class="big-number" id="totalPaired">0</p>
+        </div>
+      </section>
+
+      <section class="logo-section">
+        <div class="log-header">
+          <h2>Logo do App (Proteção)</h2>
+          <span class="badge">Aparece na tela do WebView</span>
+        </div>
+        <div class="logo-manager">
+          <div class="logo-preview">
+            <img id="logoPreview" src="logo.png" alt="Logo atual" class="logo-preview-img">
+            <span class="logo-hint">Logo atual — o que o cliente vê ao abrir o app Proteção</span>
+          </div>
+          <div class="logo-controls">
+            <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" hidden>
+            <button id="logoChoose" class="btn-small">Escolher imagem</button>
+            <button id="logoSave" class="btn-small primary" disabled>Enviar logo</button>
+            <button id="logoRestore" class="btn-small">Restaurar padrão</button>
+            <span id="logoStatus" class="logo-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="log-section">
+        <div class="log-header">
+          <h2>Log de Eventos</h2>
+          <button id="clearLog" class="btn-small">Limpar</button>
+        </div>
+        <div class="log-container" id="logContainer">
+          <div class="log-empty">Aguardando eventos...</div>
+        </div>
+      </section>
+
+      <!-- Transaction History Section -->
+      <section class="history-section">
+        <div class="log-header">
+          <h2>Histórico de Transações</h2>
+          <span class="badge" id="txCount">0</span>
+        </div>
+        <div class="history-container" id="historyContainer">
+          <div class="log-empty">Nenhuma transação registrada.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
